@@ -1,0 +1,8 @@
+{
+  "slug": "nextjs-postgres-redis",
+  "name": "Next.js + PostgreSQL 18 + Redis",
+  "description": "Full-stack SaaS starter with PostgreSQL 18 and Redis caching.",
+  "tags": ["nextjs", "postgres", "redis", "typescript"],
+  "required_env": ["BETTER_AUTH_SECRET"],
+  "estimated_eco_cost_usd_mo": 5.0
+}

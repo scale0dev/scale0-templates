@@ -1,0 +1,8 @@
+# Security WAF & Abuse Sentinel Recipe
+name: security-waf-sentinel
+trigger:
+  proxy_5xx_spike_pct: 5
+  auth_401_per_min: 100
+actions:
+  - notify_channels
+  - suggest_edge_ip_block

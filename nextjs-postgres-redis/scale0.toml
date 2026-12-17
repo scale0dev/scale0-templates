@@ -1,0 +1,15 @@
+name = "nextjs-postgres-redis"
+provider = "aws"
+mode = "eco"
+
+[services.web]
+port = 3000
+size = "small"
+scaling = { min = 0, max = 5 }
+
+[services.postgres]
+version = "18"
+branching = true
+
+[services.redis]
+enabled = true

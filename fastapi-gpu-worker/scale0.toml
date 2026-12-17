@@ -1,0 +1,13 @@
+name = "fastapi-gpu-worker"
+provider = "aws"
+mode = "eco"
+
+[services.api]
+port = 8000
+size = "small"
+scaling = { min = 0, max = 5 }
+
+[services.gpu_worker]
+gpu = "a10g"
+spot = true
+scaling = { min = 0, max = 4 }
