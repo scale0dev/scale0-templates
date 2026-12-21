@@ -2,6 +2,10 @@
 
 Official and community 1-click starter stacks for `scale0`. Every template is a standard project paired with a `scale0.toml`.
 
+> **Early preview.** The templates hold configuration only (no application code yet), some ask for
+> features that are not supported yet (GPU, spot), and `scale0 init --template` is planned. Website:
+> [scale0.dev](https://scale0.dev)
+
 ## Usage
 
 ```bash
