@@ -31,17 +31,19 @@
   ],
   "secrets": [
     {
-      "name": "OPENCLAW_GATEWAY_TOKEN",
-      "bytes": 32,
-      "format": "hex",
+      "name": "APP_PASSWORD",
+      "bytes": 24,
+      "format": "alnum",
       "show": true
     }
   ],
   "needs": [
     "volume",
-    "always_on"
+    "always_on",
+    "password",
+    "public_url"
   ],
-  "first_sign_in": "closed",
-  "notes": "The control page asks for OPENCLAW_GATEWAY_TOKEN, shown once. Give at least one model key.",
+  "first_sign_in": "password",
+  "notes": "Sign in with APP_PASSWORD, shown once: whoever has it is the administrator, and their browser is approved without further steps. Programs that cannot sign in on that page are refused. Give at least one model key.",
   "upgrade_notes": "Take a backup first."
 }
