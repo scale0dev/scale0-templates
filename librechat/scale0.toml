@@ -14,6 +14,9 @@ password = { secret_ref = "scale0://APP_PASSWORD" }
 HOST = "0.0.0.0"
 MONGO_URI = "mongodb://mongo:27017/LibreChat"
 SEARCH = "false"
+# LibreChat allows no new accounts unless told to. The first one is its administrator; the
+# password page keeps strangers out. Set this to "false" before you remove the password line.
+ALLOW_REGISTRATION = "true"
 ENDPOINTS = "openAI,anthropic,google"
 OPENAI_API_KEY = { secret_ref = "scale0://OPENAI_API_KEY" }
 ANTHROPIC_API_KEY = { secret_ref = "scale0://ANTHROPIC_API_KEY" }

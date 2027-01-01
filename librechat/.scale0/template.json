@@ -69,6 +69,6 @@
     "password"
   ],
   "first_sign_in": "password",
-  "notes": "The app is behind a sign-in page: use APP_PASSWORD, shown once. Inside, register: the first account is the administrator. Then delete the `password` line of the service in scale0.toml and deploy again to open it. Each user enters their own model keys in the app. It keeps its data in MongoDB (licensed under the SSPL), run privately beside it.",
+  "notes": "The app is behind a sign-in page: use APP_PASSWORD, shown once. Inside, register: the first account is the administrator. To open the app to others without the password, set ALLOW_REGISTRATION to "false" first (anyone could sign up otherwise), then delete the `password` line of the service in scale0.toml and deploy again. Each user enters their own model keys in the app. It keeps its data in MongoDB (licensed under the SSPL), run privately beside it.",
   "upgrade_notes": "Take a backup first."
 }
