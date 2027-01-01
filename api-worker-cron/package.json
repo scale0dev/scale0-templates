@@ -1,0 +1,10 @@
+{
+  "name": "api-worker-cron",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ioredis": "6.2.0",
+    "pg": "8.23.1"
+  }
+}

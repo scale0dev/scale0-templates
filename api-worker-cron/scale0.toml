@@ -1,0 +1,40 @@
+name = "api-worker-cron"
+provider = "scale0"
+
+[services.api]
+build = "."
+command = ["node", "api.mjs"]
+release = ["node", "migrate.mjs"]
+port = 8080
+public = true
+size = "nano"
+
+[services.api.env]
+DATABASE_URL = { from = "POSTGRES_URL" }
+API_KEY = { secret_ref = "scale0://API_KEY" }
+
+[services.worker]
+build = "."
+command = ["node", "worker.mjs"]
+size = "nano"
+scaling = { min = 1, max = 1 }
+
+[services.worker.env]
+DATABASE_URL = { from = "POSTGRES_URL" }
+
+[services.report]
+kind = "cron"
+build = "."
+command = ["node", "report.mjs"]
+schedule = "*/5 * * * *"
+size = "nano"
+
+[services.report.env]
+DATABASE_URL = { from = "POSTGRES_URL" }
+
+[services.postgres]
+version = "18"
+size = "micro"
+
+[services.redis]
+size = "nano"

@@ -1,25 +1,37 @@
 # scale0-templates
 
-Official and community 1-click starter stacks for `scale0`. Every template is a standard project paired with a `scale0.toml`.
+Ready-made ways to deploy on [scale0](https://scale0.dev). A template is an ordinary project: a `scale0.toml`, a small manifest (`.scale0/template.json`) and, where it has code, a `Dockerfile`. What you deploy is yours: change anything.
 
-> **Early preview.** The templates hold configuration only (no application code yet), some ask for
-> features that are not supported yet (GPU, spot), and `scale0 init --template` is planned. Website:
-> [scale0.dev](https://scale0.dev)
-
-## Usage
+## Use one
 
 ```bash
-scale0 init --template nextjs-postgres-redis
-scale0 up
+mkdir my-app && cd my-app
+scale0 init --template umami --name my-app
+scale0 remote deploy my-app/default
 ```
 
-## Planned Official Templates
+Passwords and keys are generated for you, and the ones you need are printed once. The dashboard offers the same templates with one click.
 
-* `nextjs-postgres-redis` — Next.js + PostgreSQL 18 + Redis + TLS
-* `fastapi-gpu-worker` — FastAPI + Celery/Queue + NVIDIA GPU Worker (`min = 0`)
-* `mcp-agent-sandbox` — AI Agent + MCP Server + Ephemeral Sandbox Runner
-* `bun-api-postgres` — Bun + Hono + PostgreSQL 18
+## Templates
 
-## License
+| Template | What it is | Version | Licence | First sign-in |
+| :--- | :--- | :--- | :--- | :--- |
+| `nextjs-postgres-redis` | Next.js starter with PostgreSQL 18 and Redis | 1.0.0 | MIT | no accounts |
+| `api-worker-cron` | HTTP API, worker and scheduled job | 1.0.0 | MIT | API key |
+| `openclaw` | Personal AI assistant | 2026.12.26 | MIT | gateway token |
+| `hermes-agent` | AI agent with memory, reachable by API | 1.1.2 | MIT | API key |
+| `librechat` | Private chat app for AI models | 0.9.0 | MIT | password page |
+| `activepieces` | Workflow automation | 0.95.0 | MIT | password page |
+| `uptime-kuma` | Uptime monitoring | 2.5.14 | MIT | password page |
+| `umami` | Web analytics | 3.5.1 | MIT | password page |
+| `vaultwarden` | Password manager server | 1.38.0 | AGPL-3.0-only | invitation only |
 
-MIT
+Each app is its authors' work under its own licence. LibreChat keeps its data in MongoDB, which is licensed under the SSPL.
+
+**Password page:** apps that give the administrator's account to whoever arrives first start behind a sign-in page. Make your account, then delete the `password` line from `scale0.toml` and deploy again.
+
+**Upgrading:** take a backup, then `scale0 template upgrade <name>`. It takes the newer images and new secrets and leaves your other lines alone.
+
+## Licence
+
+MIT, for the templates themselves.

@@ -1,0 +1,16 @@
+name = "vaultwarden"
+provider = "scale0"
+
+[services.web]
+image = "vaultwarden/server:1.38.0"
+port = 80
+public = true
+size = "nano"
+scaling = { min = 0, max = 1 }
+volumes = [{ name = "data", mount = "/data", size = "5GB" }]
+
+[services.web.env]
+SIGNUPS_ALLOWED = "false"
+INVITATIONS_ALLOWED = "true"
+ADMIN_TOKEN = { secret_ref = "scale0://ADMIN_TOKEN" }
+DOMAIN = { from = "SCALE0_URL" }

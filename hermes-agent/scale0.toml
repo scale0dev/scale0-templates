@@ -1,0 +1,19 @@
+name = "hermes-agent"
+provider = "scale0"
+
+[services.web]
+image = "nousresearch/hermes-agent:v1.1.2"
+command = ["gateway", "run"]
+port = 8642
+public = true
+size = "small"
+scaling = { min = 1, max = 1 }
+volumes = [{ name = "data", mount = "/opt/data", size = "10GB" }]
+
+[services.web.env]
+API_SERVER_ENABLED = "true"
+API_SERVER_HOST = "0.0.0.0"
+API_SERVER_KEY = { secret_ref = "scale0://API_SERVER_KEY" }
+ANTHROPIC_API_KEY = { secret_ref = "scale0://ANTHROPIC_API_KEY" }
+OPENAI_API_KEY = { secret_ref = "scale0://OPENAI_API_KEY" }
+OPENROUTER_API_KEY = { secret_ref = "scale0://OPENROUTER_API_KEY" }

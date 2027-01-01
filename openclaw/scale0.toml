@@ -1,0 +1,17 @@
+name = "openclaw"
+provider = "scale0"
+
+[services.web]
+image = "ghcr.io/openclaw/openclaw:2026.12.26"
+command = ["node", "openclaw.mjs", "gateway", "--allow-unconfigured", "--bind", "lan"]
+port = 18789
+public = true
+size = "small"
+scaling = { min = 1, max = 1 }
+volumes = [{ name = "state", mount = "/home/node/.openclaw", size = "10GB" }]
+
+[services.web.env]
+OPENCLAW_GATEWAY_TOKEN = { secret_ref = "scale0://OPENCLAW_GATEWAY_TOKEN" }
+ANTHROPIC_API_KEY = { secret_ref = "scale0://ANTHROPIC_API_KEY" }
+OPENAI_API_KEY = { secret_ref = "scale0://OPENAI_API_KEY" }
+OPENROUTER_API_KEY = { secret_ref = "scale0://OPENROUTER_API_KEY" }

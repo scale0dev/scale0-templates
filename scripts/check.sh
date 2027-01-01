@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
-# The checks CI runs on this repository. Offline: no cloud credentials, no network.
+# The checks CI runs on this repository. No cloud credentials.
 #
-#   scripts/check.sh                 structure checks only
-#   SCALE0_BIN=/path/to/scale0 scripts/check.sh
-#                                    also plans every template's scale0.toml with that binary
+#   scripts/check.sh                              structure checks only
+#   SCALE0_ENGINE=/path/to/scale0 scripts/check.sh
+#                  also holds every template to the official rules, as that checkout reads them
 #
-# A template holds configuration only: the application's code (and so each service's `build`
-# directory) comes from the project it is copied into. The plan check therefore gives every
-# workload without a `build` or `image` a `build = "."`, as a project root with a Dockerfile would,
-# and plans with the local runtime (`provider = "docker"`), the only one the CLI has offline.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -54,31 +50,12 @@ for f in monitors/*.yaml; do
   if grep -q $'\t' "$f"; then bad "$f has a tab (YAML forbids them)"; fi
 done
 
-if [ -n "${SCALE0_BIN:-}" ]; then
-  step "every template plans"
-  work=$(mktemp -d)
-  trap 'rm -rf "$work"' EXIT
-  for t in "${templates[@]}"; do
-    mkdir -p "$work/$t"
-    # Give each service that has neither `build` nor `image` a build directory.
-    awk '
-      function flush() { if (open && !has) print "build = \".\""; open = 0; has = 0 }
-      /^\[/ { flush(); print; open = ($0 ~ /^\[services\.[A-Za-z0-9_-]+\]$/ && $0 !~ /^\[services\.(postgres|redis)\]$/); has = 0; next }
-      /^(build|image)[[:space:]]*=/ { has = 1 }
-      { print }
-      END { flush() }
-    ' "$t/scale0.toml" | sed 's/^provider[[:space:]]*=.*/provider = "docker"/' > "$work/$t/scale0.toml"
-    if (cd "$work/$t" && "$SCALE0_BIN" plan >/dev/null 2>"$work/err"); then
-      printf '%s plans\n' "$t"
-    elif grep -q 'plan_rejected' "$work/err" && grep -q 'not supported' "$work/err"; then
-      # The configuration is valid; it asks for a feature only the hosted tiers have.
-      printf '%s is valid (the local runtime lacks: %s)\n' "$t" "$(sed -n 's/.*cannot realize \([^:]*\):.*/\1/p' "$work/err" | head -n 1)"
-    else
-      bad "$t does not plan: $(tr '\n' ' ' < "$work/err")"
-    fi
-  done
+if [ -n "${SCALE0_ENGINE:-}" ]; then
+  step "every template keeps the official rules"
+  SCALE0_TEMPLATES="$(pwd -W 2>/dev/null || pwd)" cargo test --manifest-path "$SCALE0_ENGINE/Cargo.toml" \
+    -p scale0-template --test template tpl010 || bad "a template breaks the rules"
 else
-  printf '\nSCALE0_BIN is not set: the templates were not planned.\n'
+  printf '\nSCALE0_ENGINE is not set: the official rules were not checked.\n'
 fi
 
 if [ "$fail" -ne 0 ]; then exit 1; fi

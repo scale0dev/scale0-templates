@@ -1,8 +1,25 @@
 {
+  "schema": 1,
   "slug": "nextjs-postgres-redis",
   "name": "Next.js + PostgreSQL 18 + Redis",
-  "description": "Full-stack SaaS starter with PostgreSQL 18 and Redis caching.",
-  "tags": ["nextjs", "postgres", "redis", "typescript"],
-  "required_env": ["BETTER_AUTH_SECRET"],
-  "estimated_eco_cost_usd_mo": 5.0
+  "description": "A Next.js starter that counts visits in PostgreSQL and Redis",
+  "tags": [
+    "nextjs",
+    "postgres",
+    "redis"
+  ],
+  "version": "1.0.0",
+  "license": {
+    "spdx": "MIT",
+    "source": "https://github.com/scale0dev/scale0-templates/blob/main/LICENSE"
+  },
+  "inputs": [],
+  "secrets": [],
+  "needs": [
+    "postgres",
+    "redis"
+  ],
+  "first_sign_in": "none",
+  "notes": "A starting point: replace the page with your own app.",
+  "upgrade_notes": "This code is yours: change it and deploy."
 }

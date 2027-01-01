@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "slug": "librechat",
+  "name": "LibreChat",
+  "description": "A private chat app for the AI models you choose",
+  "tags": [
+    "ai"
+  ],
+  "version": "0.9.0",
+  "license": {
+    "spdx": "MIT",
+    "source": "https://github.com/LibreChat-AI/LibreChat/blob/v0.9.0/LICENSE"
+  },
+  "inputs": [
+    {
+      "name": "OPENAI_API_KEY",
+      "description": "A key every user shares; left as it is, each enters their own",
+      "default": "user_provided",
+      "secret": true
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "description": "A key every user shares; left as it is, each enters their own",
+      "default": "user_provided",
+      "secret": true
+    },
+    {
+      "name": "GOOGLE_KEY",
+      "description": "A key every user shares; left as it is, each enters their own",
+      "default": "user_provided",
+      "secret": true
+    }
+  ],
+  "secrets": [
+    {
+      "name": "APP_PASSWORD",
+      "bytes": 24,
+      "format": "alnum",
+      "show": true
+    },
+    {
+      "name": "CREDS_KEY",
+      "bytes": 32,
+      "format": "hex",
+      "show": false
+    },
+    {
+      "name": "CREDS_IV",
+      "bytes": 16,
+      "format": "hex",
+      "show": false
+    },
+    {
+      "name": "JWT_SECRET",
+      "bytes": 32,
+      "format": "hex",
+      "show": false
+    },
+    {
+      "name": "JWT_REFRESH_SECRET",
+      "bytes": 32,
+      "format": "hex",
+      "show": false
+    }
+  ],
+  "needs": [
+    "volume",
+    "always_on",
+    "password"
+  ],
+  "first_sign_in": "password",
+  "notes": "The app is behind a sign-in page: use APP_PASSWORD, shown once. Inside, register: the first account is the administrator. Then delete the `password` line of the service in scale0.toml and deploy again to open it. Each user enters their own model keys in the app. It keeps its data in MongoDB (licensed under the SSPL), run privately beside it.",
+  "upgrade_notes": "Take a backup first."
+}

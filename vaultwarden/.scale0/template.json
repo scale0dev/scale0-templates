@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "slug": "vaultwarden",
+  "name": "Vaultwarden",
+  "description": "A password manager server for the Bitwarden apps",
+  "tags": [
+    "passwords"
+  ],
+  "version": "1.38.0",
+  "license": {
+    "spdx": "AGPL-3.0-only",
+    "source": "https://github.com/dani-garcia/vaultwarden/blob/1.38.0/LICENSE.txt"
+  },
+  "inputs": [],
+  "secrets": [
+    {
+      "name": "ADMIN_TOKEN",
+      "bytes": 40,
+      "format": "alnum",
+      "show": true
+    }
+  ],
+  "needs": [
+    "volume",
+    "public_url"
+  ],
+  "first_sign_in": "closed",
+  "notes": "Nobody can register by themselves. Open /admin, sign in with ADMIN_TOKEN (shown once), invite your email address, then create the account with that address.",
+  "upgrade_notes": "Take a backup first."
+}

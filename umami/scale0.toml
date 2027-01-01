@@ -1,0 +1,17 @@
+name = "umami"
+provider = "scale0"
+
+[services.web]
+image = "ghcr.io/umami-software/umami:3.5.1"
+port = 3000
+public = true
+size = "micro"
+password = { secret_ref = "scale0://APP_PASSWORD" }
+
+[services.web.env]
+DATABASE_URL = { from = "POSTGRES_URL" }
+APP_SECRET = { secret_ref = "scale0://APP_SECRET" }
+
+[services.postgres]
+version = "18"
+size = "micro"

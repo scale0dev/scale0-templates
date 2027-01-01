@@ -18,5 +18,4 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: engine
-      - run: cargo build --manifest-path engine/Cargo.toml -p scale0-cli
-      - run: SCALE0_BIN="$PWD/engine/target/debug/scale0" ./scripts/check.sh
+      - run: SCALE0_ENGINE="$PWD/engine" ./scripts/check.sh

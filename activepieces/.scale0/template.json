@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "slug": "activepieces",
+  "name": "Activepieces",
+  "description": "Automate work between your apps",
+  "tags": [
+    "automation"
+  ],
+  "version": "0.95.0",
+  "license": {
+    "spdx": "MIT",
+    "source": "https://github.com/activepieces/activepieces/blob/0.95.0/LICENSE"
+  },
+  "inputs": [],
+  "secrets": [
+    {
+      "name": "APP_PASSWORD",
+      "bytes": 24,
+      "format": "alnum",
+      "show": true
+    },
+    {
+      "name": "AP_ENCRYPTION_KEY",
+      "bytes": 16,
+      "format": "hex",
+      "show": false
+    },
+    {
+      "name": "AP_JWT_SECRET",
+      "bytes": 32,
+      "format": "hex",
+      "show": false
+    }
+  ],
+  "needs": [
+    "postgres",
+    "redis",
+    "always_on",
+    "password",
+    "public_url"
+  ],
+  "first_sign_in": "password",
+  "notes": "The app is behind a sign-in page: use APP_PASSWORD, shown once. Inside, create the first account: it is the administrator. Then delete the `password` line of the service in scale0.toml and deploy again to open it. Webhooks from other services reach the app only once the line is deleted.",
+  "upgrade_notes": "Take a backup first."
+}

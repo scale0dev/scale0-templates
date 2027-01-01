@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "slug": "openclaw",
+  "name": "OpenClaw",
+  "description": "A personal AI assistant you run yourself",
+  "tags": [
+    "ai",
+    "agent"
+  ],
+  "version": "2026.12.26",
+  "license": {
+    "spdx": "MIT",
+    "source": "https://github.com/openclaw/openclaw/blob/v2026.12.26/LICENSE"
+  },
+  "inputs": [
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "description": "Anthropic API key, if you use Anthropic",
+      "secret": true
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "description": "OpenAI API key, if you use OpenAI",
+      "secret": true
+    },
+    {
+      "name": "OPENROUTER_API_KEY",
+      "description": "OpenRouter API key, if you use OpenRouter",
+      "secret": true
+    }
+  ],
+  "secrets": [
+    {
+      "name": "OPENCLAW_GATEWAY_TOKEN",
+      "bytes": 32,
+      "format": "hex",
+      "show": true
+    }
+  ],
+  "needs": [
+    "volume",
+    "always_on"
+  ],
+  "first_sign_in": "closed",
+  "notes": "The control page asks for OPENCLAW_GATEWAY_TOKEN, shown once. Give at least one model key.",
+  "upgrade_notes": "Take a backup first."
+}

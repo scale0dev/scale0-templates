@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "slug": "api-worker-cron",
+  "name": "API, worker and scheduled job",
+  "description": "An HTTP API that queues work, a worker that does it and a job on a schedule",
+  "tags": [
+    "api",
+    "worker",
+    "cron",
+    "postgres",
+    "redis"
+  ],
+  "version": "1.0.0",
+  "license": {
+    "spdx": "MIT",
+    "source": "https://github.com/scale0dev/scale0-templates/blob/main/LICENSE"
+  },
+  "inputs": [],
+  "secrets": [
+    {
+      "name": "API_KEY",
+      "bytes": 32,
+      "format": "hex",
+      "show": true
+    }
+  ],
+  "needs": [
+    "postgres",
+    "redis",
+    "always_on"
+  ],
+  "first_sign_in": "closed",
+  "notes": "Send work with: curl -H \"Authorization: Bearer $API_KEY\" -d '{\"text\":\"hello\"}' <address>/jobs",
+  "upgrade_notes": "This code is yours: change it and deploy."
+}

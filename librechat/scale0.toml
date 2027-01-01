@@ -1,0 +1,31 @@
+name = "librechat"
+provider = "scale0"
+
+[services.web]
+image = "ghcr.io/librechat-ai/librechat:v0.9.0"
+port = 3080
+public = true
+size = "small"
+scaling = { min = 1, max = 1 }
+volumes = [{ name = "uploads", mount = "/app/uploads", size = "5GB" }]
+password = { secret_ref = "scale0://APP_PASSWORD" }
+
+[services.web.env]
+HOST = "0.0.0.0"
+MONGO_URI = "mongodb://mongo:27017/LibreChat"
+SEARCH = "false"
+ENDPOINTS = "openAI,anthropic,google"
+OPENAI_API_KEY = { secret_ref = "scale0://OPENAI_API_KEY" }
+ANTHROPIC_API_KEY = { secret_ref = "scale0://ANTHROPIC_API_KEY" }
+GOOGLE_KEY = { secret_ref = "scale0://GOOGLE_KEY" }
+CREDS_KEY = { secret_ref = "scale0://CREDS_KEY" }
+CREDS_IV = { secret_ref = "scale0://CREDS_IV" }
+JWT_SECRET = { secret_ref = "scale0://JWT_SECRET" }
+JWT_REFRESH_SECRET = { secret_ref = "scale0://JWT_REFRESH_SECRET" }
+
+[services.mongo]
+image = "mongo:8.0"
+port = 27017
+size = "micro"
+scaling = { min = 1, max = 1 }
+volumes = [{ name = "mongo", mount = "/data/db", size = "10GB" }]
