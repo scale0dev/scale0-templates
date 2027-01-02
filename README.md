@@ -5,8 +5,8 @@ Ready-made ways to deploy on [scale0](https://scale0.dev). A template is an ordi
 ## Use one
 
 ```bash
-mkdir my-app && cd my-app
-scale0 init --template umami --name my-app
+scale0 init my-app --template umami
+cd my-app
 scale0 remote deploy my-app/default
 ```
 
@@ -18,7 +18,7 @@ Passwords and keys are generated for you, and the ones you need are printed once
 | :--- | :--- | :--- | :--- | :--- |
 | `nextjs-postgres-redis` | Next.js starter with PostgreSQL 18 and Redis | 1.0.0 | MIT | no accounts |
 | `api-worker-cron` | HTTP API, worker and scheduled job | 1.0.0 | MIT | API key |
-| `openclaw` | Personal AI assistant | 2026.12.26 | MIT | gateway token |
+| `openclaw` | Personal AI assistant | 2026.12.26 | MIT | password page |
 | `hermes-agent` | AI agent with memory, reachable by API | 1.1.2 | MIT | API key |
 | `librechat` | Private chat app for AI models | 0.9.0 | MIT | password page |
 | `activepieces` | Workflow automation | 0.95.0 | MIT | password page |
